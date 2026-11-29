@@ -1,0 +1,29 @@
+name: Turn on GitHub Pages
+
+# Tries to switch on GitHub Pages for the /docs folder of this branch, so the game is served at
+# https://dookdog.github.io/everysingleday/
+on:
+  workflow_dispatch:
+  push:
+    branches: [unicron_studios_llc/adoring-albattani-e2y382]
+    paths: [".github/workflows/enable-pages.yml"]
+
+permissions:
+  contents: read
+  pages: write
+
+jobs:
+  enable:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Enable Pages from /docs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/$GITHUB_REPOSITORY/pages" >/dev/null 2>&1; then
+            echo "Pages is already on:"; gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url, .source'
+            exit 0
+          fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages" \
+            -f "source[branch]=$GITHUB_REF_NAME" -f "source[path]=/docs"
+          gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url, .source'
