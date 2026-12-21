@@ -63,10 +63,10 @@ html,body{height:100%;margin:0;overflow:hidden;background:var(--leaf);color:var(
 #feed div{font-size:11px;letter-spacing:.06em;color:var(--bone);background:rgba(7,16,9,.55);padding:3px 8px;border-radius:3px;animation:feed 4.5s ease-out forwards;white-space:nowrap}
 #feed b{color:var(--gold);font-weight:700}#feed em{font-style:normal;color:#ff8a78}
 @keyframes feed{0%{opacity:0;transform:translateX(12px)}6%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
-#bCrouch{position:absolute;right:184px;bottom:4px;width:54px;height:54px;font-size:9px}
-#bNade{position:absolute;right:166px;bottom:70px;width:50px;height:50px;font-size:9px;flex-direction:column}
+#bCrouch{position:absolute;right:188px;bottom:27px;width:54px;height:54px;font-size:9px}
+#bNade{position:absolute;right:166px;bottom:109px;width:54px;height:54px;font-size:9px;flex-direction:column}
 #bNade small{font-size:10px;color:var(--gold)}
-#bMelee{position:absolute;right:96px;bottom:134px;width:48px;height:48px;font-size:9px}
+#bMelee{position:absolute;right:105px;bottom:170px;width:54px;height:54px;font-size:9px}
 #bStreak{position:absolute;left:0;top:178px;width:auto;height:40px;border-radius:8px;padding:0 12px;font-size:11px;border-color:var(--gold);background:rgba(242,182,50,.25);animation:fresh 1s ease-in-out infinite}
 body.crouch #bCrouch{background:rgba(242,182,50,.35);border-color:var(--gold)}
 #vig{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(200,20,10,.75) 100%)}
@@ -92,21 +92,22 @@ body.crouch #bCrouch{background:rgba(242,182,50,.35);border-color:var(--gold)}
 .track{width:min(46vw,320px);height:8px;background:rgba(0,0,0,.55);border:1px solid rgba(229,72,58,.6)}
 #bossfill{height:100%;background:var(--blood);transform-origin:left}
 .tr{position:absolute;right:0;top:0;width:44px;height:44px;border-radius:10px;font-size:13px}
-#strip{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;gap:4px}
+#strip{position:absolute;left:50%;top:44px;transform:translateX(-50%);display:flex;gap:4px}
 .slot{pointer-events:auto;width:46px;height:40px;border-radius:6px;background:var(--ink);border:1px solid rgba(239,230,207,.25);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:8.5px;letter-spacing:.06em;color:var(--mist)}
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:7.5px;letter-spacing:.02em;color:var(--mist);overflow:hidden;white-space:nowrap}
 .slot b{font-size:12px;color:var(--bone)}
 .slot.cur{border-color:var(--gold);background:rgba(242,182,50,.22);color:var(--bone)}
 .slot.locked{opacity:.32;border-style:dashed}
 .slot.fresh{animation:fresh 1s ease-in-out 3}
 @keyframes fresh{50%{background:rgba(111,227,168,.45);border-color:var(--jade)}}
-.br{position:absolute;right:0;bottom:0;width:210px;height:200px}
+.br{position:absolute;right:0;bottom:0;width:250px;height:230px}
+/* Right-thumb cluster: FIRE in the corner, JUMP / RELOAD / AIM on an inner arc around it, CROUCH / NADE / KNIFE on an outer arc. */
 #bFire{position:absolute;right:4px;bottom:8px;width:92px;height:92px;font-size:14px;border-color:rgba(242,182,50,.7);background:rgba(120,30,15,.45)}
-#bJump{position:absolute;right:108px;bottom:0;width:60px;height:60px}
-#bReload{position:absolute;right:100px;bottom:72px;width:54px;height:54px;font-size:9px}
-.ammoBox{position:absolute;right:0;bottom:190px;text-align:right}
-#bAds{position:absolute;right:18px;bottom:112px;width:60px;height:60px;font-size:11px}
-#bFireL{position:absolute;left:190px;bottom:150px;width:58px;height:58px;font-size:11px;border-color:rgba(242,182,50,.6);background:rgba(120,30,15,.4)}
+#bJump{position:absolute;right:112px;bottom:24px;width:60px;height:60px}
+#bReload{position:absolute;right:87px;bottom:91px;width:56px;height:56px;font-size:9px}
+.ammoBox{position:absolute;right:0;bottom:194px;text-align:right}
+#bAds{position:absolute;right:20px;bottom:116px;width:60px;height:60px;font-size:11px}
+#bFireL{position:absolute;left:196px;bottom:14px;width:58px;height:58px;font-size:11px;border-color:rgba(242,182,50,.6);background:rgba(120,30,15,.4)}
 #joyBase::before{content:"SPRINT";position:absolute;left:50%;top:-22px;transform:translateX(-50%);font-size:10px;font-weight:700;letter-spacing:.24em;color:var(--gold);opacity:0;transition:opacity .15s}
 #joyBase::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:1.5px dashed rgba(242,182,50,.0);transition:border-color .15s}
 #joyBase.on::after{border-color:rgba(242,182,50,.28)}
@@ -150,16 +151,14 @@ body.desk .ammoBox{bottom:0}
 body.pad #bFire,body.pad #bJump,body.pad #bReload,body.pad #joyBase,body.pad #bAds,body.pad #bFireL,body.pad #bCrouch,body.pad #bNade,body.pad #bMelee{display:none}
 body.pad .ammoBox{bottom:0}
 @media (orientation:portrait){
-  .slot{width:40px}
-  #strip{top:226px;bottom:auto}
+  .slot{width:40px;font-size:6.8px;letter-spacing:0}
+  #strip{top:152px}
   .br{width:100%}
   .ammoBox{bottom:256px}
   #bFireL{left:4px;bottom:300px}
-  #bNade{right:22px;bottom:182px}
-  #bMelee{right:100px;bottom:140px}
-  #bCrouch{right:98px;bottom:196px;width:52px;height:52px}
-  #bReload{right:104px;bottom:74px}
-  #bJump{right:110px;bottom:2px}
+  #bMelee{right:52px;bottom:189px}
+  #bNade{right:118px;bottom:162px}
+  #bCrouch{right:166px;bottom:110px}
   #bStreak{top:274px;bottom:auto;left:auto;right:0}
 }
 
@@ -1356,7 +1355,7 @@ let slideT=0, pumpT=0, boltT=0, burstN=0, burstIdle=0, lastYaw=0, lastPitch=0, w
 let headPhase=0, headYaw=0, headRoll=0, turnAround=0, padHold=0;
 const PITCH=1.55;
 let ads=false, adsT=0, lookPrevX=0, lookPrevY=0, lookAccX=0, lookAccY=0, assistK=1;
-let fireHeld=0, mouseDown=false, hurtT=0, shake=0, flashT=0, flashI=0, muzzleT=0, time=0;
+let fireHeld=0, fireTap=false, mouseDown=false, hurtT=0, shake=0, flashT=0, flashI=0, muzzleT=0, time=0;
 let sens=+store.get('lionel-sens','1')||1; $('sens').value=sens;
 $('bestT').textContent=best.toLocaleString();
 const keys={};
@@ -1752,7 +1751,9 @@ function updWeapon(dt){
   if(swT>0){swT-=dt;if(swT<=0.16&&cur!==pend){cur=pend;showWeapon(cur)}if(swT<0)swT=0}
   if(reloading){reloadT-=dt;if(reloadT<=0){reloading=false;const take=Math.min(w.mag-s.mag,s.res);s.mag+=take;if(s.res!==Infinity)s.res-=take}}
   if(pendReload&&cooldown<=0){pendReload=false;startReload()}
-  if((fireHeld>0||mouseDown||pad.fire)&&swT<=0&&!reloading&&cooldown<=0)fire();
+  // fireTap latches a touch on FIRE so that even a tap shorter than one frame still shoots once.
+  if(swT>0||reloading)fireTap=false;
+  if((fireHeld>0||mouseDown||pad.fire||fireTap)&&swT<=0&&!reloading&&cooldown<=0){fire();fireTap=false}
   // viewmodel
   bobT+=dt*(4+moveAmt*7);
   vmKick*=Math.exp(-dt*13);swayX*=Math.exp(-dt*8);swayY*=Math.exp(-dt*8);
@@ -1879,7 +1880,7 @@ function resetGame(){
   W=WEAP.map((w,i)=>({owned:i<3,mag:w.mag,res:w.res}));
   Object.assign(P,{x:0,z:2.2,fy:TIER*4,cy:TIER*4+1.65,vy:0,yaw:Math.PI,pitch:0.12,kick:0,hp:100,onGround:true});
   score=0;kills=0;wave=0;waveState='break';waveTimer=2.2;queue=[];
-  cur=1;pend=1;swT=0;reloading=false;pendReload=false;cooldown=0;fireHeld=0;mouseDown=false;hurtT=0;shake=0;
+  cur=1;pend=1;swT=0;reloading=false;pendReload=false;cooldown=0;fireHeld=0;fireTap=false;mouseDown=false;hurtT=0;shake=0;
   joy.id=null;joy.x=joy.y=0;joy.sprint=false;setAds(false);adsT=0;camera.fov=74;camera.updateProjectionMatrix();wCam.fov=58;wCam.updateProjectionMatrix();
   lookAccX=lookAccY=lookPrevX=lookPrevY=0;
   showWeapon(1);
@@ -1892,7 +1893,7 @@ function begin(){
   lockPointer();
   try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
 }
-function pauseGame(){if(state!=='play')return;state='pause';fireHeld=0;mouseDown=false;$('ovPause').hidden=false;
+function pauseGame(){if(state!=='play')return;state='pause';fireHeld=0;fireTap=false;mouseDown=false;$('ovPause').hidden=false;
   [...document.querySelectorAll('.btn.on')].forEach(b=>b.classList.remove('on'));joy.id=null;joy.x=joy.y=0;$('joyBase').classList.remove('on');
   for(const k in T)delete T[k];for(const k in keys)delete keys[k];lookB.hidden=true;joy.sprint=false;jb.classList.remove('sprint');lookAccX=lookAccY=lookPrevX=lookPrevY=0}
 function resume(){if(state!=='pause')return;audioInit();state='play';$('ovPause').hidden=true;lockPointer()}
@@ -1972,7 +1973,7 @@ play.addEventListener('touchstart',e=>{
   if(state!=='play')return;e.preventDefault();audioInit();setPadMode(false);
   for(const t of e.changedTouches){
     const el=t.target&&t.target.closest?t.target.closest('[data-btn]'):null,b=el&&el.dataset.btn;
-    if(b==='fire'){T[t.identifier]={k:'look',x:t.clientX,y:t.clientY,fire:true,el};fireHeld++;el.classList.add('on')}
+    if(b==='fire'){T[t.identifier]={k:'look',x:t.clientX,y:t.clientY,fire:true,el};fireHeld++;fireTap=true;el.classList.add('on')}
     else if(b){T[t.identifier]={k:'btn',el};if(b!=='ads')el.classList.add('on');press(b)}
     else if(t.clientX<window.innerWidth*0.42&&joy.id===null){joy.id=t.identifier;joy.ox=t.clientX;joy.oy=t.clientY;joy.ref=joy.last=P.yaw;T[t.identifier]={k:'joy'};placeJoy(t.clientX,t.clientY);jb.classList.add('on')}
     else{T[t.identifier]={k:'look',x:t.clientX,y:t.clientY,ox:t.clientX,oy:t.clientY,stick:true,offX:0,offY:0};showLookStick(t.clientX,t.clientY);
