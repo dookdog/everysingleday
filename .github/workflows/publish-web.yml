@@ -1,0 +1,43 @@
+name: Publish the web game
+
+# Keeps https://dookdog.github.io/everysingleday/ up to date: copies the docs/ folder to the
+# gh-pages branch, which GitHub Pages serves.
+on:
+  workflow_dispatch:
+  push:
+    branches: [master, unicron_studios_llc/adoring-albattani-e2y382]
+    paths:
+      - "lionel-jungle-fury/**"
+      - "docs/**"
+      - "web-vendor/**"
+      - "web-icons/**"
+      - "tools/build_pages.py"
+      - ".github/workflows/publish-web.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-web
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the web app
+        run: python3 tools/build_pages.py
+      - name: Push docs/ to gh-pages
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f docs
+          TREE="$(git write-tree --prefix=docs/)"
+          git fetch origin gh-pages --depth=1
+          if [ "$(git rev-parse FETCH_HEAD^{tree})" = "$TREE" ]; then
+            echo "gh-pages is already up to date"; exit 0
+          fi
+          COMMIT="$(git commit-tree "$TREE" -p FETCH_HEAD -m "Publish web game from $GITHUB_SHA")"
+          git push origin "$COMMIT:refs/heads/gh-pages"

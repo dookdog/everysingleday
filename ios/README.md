@@ -8,9 +8,8 @@ An iPhone will not install an `.ipa` by itself. Apple only lets iOS install apps
 
 ### 1. No computer, no Apple account: Add to Home Screen
 
-1. Turn on GitHub Pages for this repository (Settings → Pages → Deploy from a branch → this branch, folder `/docs`).
-2. On the iPhone, open `https://dookdog.github.io/everysingleday/` in **Safari**.
-3. Tap **Share → Add to Home Screen**.
+1. On the iPhone, open `https://dookdog.github.io/everysingleday/` in **Safari**.
+2. Tap **Share → Add to Home Screen**.
 
 You get a "Lionel" icon that opens full-screen and works offline after the first launch.
 

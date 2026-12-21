@@ -74,10 +74,12 @@ final class GameViewController: UIViewController, WKUIDelegate, WKNavigationDele
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         guard selfTest else { return }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 6) {
+        NSLog("SELFTEST PAGE LOADED")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 8) {
             webView.evaluateJavaScript("document.getElementById('startBtn').click()", completionHandler: nil)
         }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 20) {
+        // Take the in-game result shortly after starting, before the unattended player is overrun.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 13) {
             let probe = "JSON.stringify({three:!!window.THREE,cannon:!!window.CANNON,canvas:!!document.querySelector('canvas'),webgl:!!(document.querySelector('canvas')&&document.querySelector('canvas').width>0&&document.createElement('canvas').getContext('webgl')),playing:!document.getElementById('play').hidden})"
             webView.evaluateJavaScript(probe) { result, error in
                 NSLog("SELFTEST RESULT %@", String(describing: result ?? error?.localizedDescription ?? "none"))
